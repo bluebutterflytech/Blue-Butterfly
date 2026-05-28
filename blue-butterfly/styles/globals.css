@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Core Palette — Charcoal + Warm Gold + Electric Teal */
+  --bg-deep:     #0c0c0e;
+  --bg-base:     #111114;
+  --bg-card:     #18181d;
+  --bg-raised:   #1e1e25;
+  --bg-hover:    #24242d;
+
+  --accent:      #c8a96e;   /* warm gold */
+  --accent2:     #e8c98a;   /* light gold */
+  --accent-dim:  rgba(200,169,110,0.12);
+  --teal:        #2dd4bf;   /* electric teal */
+  --teal-dim:    rgba(45,212,191,0.10);
+
+  --text:        #f2ede8;
+  --text2:       #a09890;
+  --text3:       #5a5450;
+  --white:       #ffffff;
+
+  --border:      rgba(255,255,255,0.06);
+  --border2:     rgba(200,169,110,0.25);
+  --border-teal: rgba(45,212,191,0.22);
+
+  --green:  #4ade80;
+  --red:    #f87171;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Clothing / fabric weave texture */
+  background-image:
+    /* Subtle diagonal fabric weave */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.008) 2px,
+      rgba(255,255,255,0.008) 3px
+    ),
+    /* Horizontal thread lines */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.018) 8px,
+      rgba(255,255,255,0.018) 9px
+    ),
+    /* Vertical thread lines */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.014) 8px,
+      rgba(255,255,255,0.014) 9px
+    );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; opacity: 0.5; }
+
+/* Typography */
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; letter-spacing: -0.01em; }
+a { text-decoration: none; color: inherit; }
+
+/* Utilities */
+.container { max-width: 1220px; margin: 0 auto; padding: 0 1.5rem; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.5rem;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #c8a96e, #a8843e);
+  color: #1a1208;
+  box-shadow: 0 4px 20px rgba(200,169,110,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,169,110,0.45); }
+.btn-teal {
+  background: linear-gradient(135deg, #2dd4bf, #0d9488);
+  color: #0a1f1e;
+  box-shadow: 0 4px 20px rgba(45,212,191,0.25);
+}
+.btn-teal:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,191,0.4); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--accent);
+}
+.btn-ghost:hover { background: var(--accent-dim); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.btn-outline:hover { border-color: var(--border2); color: var(--text); }
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c4e);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+}
+.btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.4); }
+.btn-lg { padding: 0.9rem 2rem; font-size: 1rem; border-radius: var(--radius); }
+.btn-full { width: 100%; justify-content: center; }
+
+/* Cards */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.glass-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,169,110,0.08);
+}
+
+/* Section spacing */
+.section { padding: 5rem 0; }
+.section-sm { padding: 3rem 0; }
+
+/* Form elements */
+input, select, textarea {
+  width: 100%;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--border2); }
+select option { background: var(--bg-raised); }
+textarea { resize: vertical; min-height: 90px; }
+label { font-size: 0.78rem; font-weight: 600; color: var(--text2); display: block; margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Notification */
+.notif-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(.22,.68,0,1.2);
+  pointer-events: none;
+  max-width: 320px;
+}
+.notif-toast.show { transform: translateY(0); opacity: 1; }
+
+/* Overlays */
+.overlay-bg {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section { padding: 3.5rem 0; }
+  h1 { font-size: clamp(2rem, 8vw, 3rem) !important; }
+}
